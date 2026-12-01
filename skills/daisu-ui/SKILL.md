@@ -21,6 +21,8 @@ MCP 查询工具包括 daisu_list、daisu_search、daisu_info、daisu_doc、dais
 
 当前组件包从 `@daisu-ui/ui`、`@daisu-ui/ui/router`、`@daisu-ui/ui/utils` 等公开入口导入；历史版本按查询结果的 importFrom 使用对应公开入口，不引用库内源码。组件入口自动加载 CSS。使用 Lynx 的 `view`、`text`、`image` 等元素及 `@lynx-js/react`；不要混用 Vue 的 v-model、uni-app 或其他组件库属性。
 
+UI `0.2.0` 已完成全库源码分层，包含破坏性变更：先查询所选版本的公开导出。`@daisu-ui/ui/primitives` 是无默认样式入口，`@daisu-ui/ui` 提供默认主题组合，`@daisu-ui/ui/motion` 提供完整官方 Motion，元素动画使用 `animateStyles`；不要使用 Motion Mini 或猜测 Web motion.div API。Parts 必须在对应 Root 内，样式及布局由调用方显式提供。新版接口不能写给只安装旧版本的项目；不要猜测未导出的 XxxRoot。逐项状态、验证范围与破坏性变更由 UI 的“组件分层与迁移”指南维护，CLI 只提取，不重复维护参数。
+
 Bundle 引擎目标、类型依赖与宿主元素注册按所选组件版本的文档核对；不要把新版本的 Lynx 4.0 基线套用到历史快照，也不要把编译成功等同于原生设备验收。
 
 跨组件传递、包含状态更新或宿主调用的事件函数按 ReactLynx 双线程规则标记 `'background only'`；不使用 `useLayoutEffect`。浏览器媒体、裁剪和原生能力的支持范围以当前组件文档为准，Web 演示不等于设备验证。

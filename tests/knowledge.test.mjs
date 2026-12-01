@@ -133,7 +133,8 @@ test("CLI supports JSON, markdown, help, versions and invalid input exit codes",
   assert(run.stdout.includes("agent"));
   run = cli(["-V"], cwd);
   assert.equal(run.status, 0);
-  assert.match(run.stdout, /0\.1\.0/);
+  const cliPackage = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
+  assert.equal(run.stdout.trim(), cliPackage.version);
   for (const args of [
     ["info", "Missing"],
     ["list", "--format", "yaml"],
@@ -167,8 +168,10 @@ test("every bundled public API has guidance and callable arguments are not compo
     assert(entry.doc.includes(name));
   }
   assert(
-    findComponent("SyncedInput", data).props.some(
-      (prop) => prop.name === "value",
-    ),
+    findComponent("Input", data).props.some((prop) => prop.name === "value"),
   );
+  assert.throws(() => findComponent("SyncedInput", data), /找不到/);
+  const fieldRoot = findComponent("TextFieldRoot", data);
+  assert.equal(fieldRoot.importFrom, "@daisu-ui/ui/primitives");
+  assert(fieldRoot.slots.some((slot) => slot.name === "render"));
 });

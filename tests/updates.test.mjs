@@ -16,7 +16,9 @@ test("explicit update handles available versions, missing packages and registry 
   let result = await updateStatus({
     check: true,
     fetcher: async () =>
-      new Response(JSON.stringify({ "dist-tags": { beta: "99.0.0" } })),
+      new Response(
+        JSON.stringify({ "dist-tags": { latest: "99.0.0", beta: "99.0.0" } }),
+      ),
   });
   assert(result.updateAvailable);
   assert(result.suggestedCommand.includes("99.0.0"));

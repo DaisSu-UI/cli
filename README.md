@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@daisu-ui/cli">
-    <img src="https://cdn.jsdelivr.net/npm/@daisu-ui/cli@0.1.0-beta.3/assets/daisu-ui-icon.svg" width="96" height="96" alt="Daisu UI CLI">
+    <img src="https://raw.githubusercontent.com/DaisSu-UI/cli/main/assets/daisu-ui-icon.svg" width="96" height="96" alt="Daisu UI CLI">
   </a>
 </p>
 
@@ -37,11 +37,13 @@ Daisu UI 是面向 **ReactLynx** 的组件库。这个工具将真实的公开�
 - **离线使用知识**：数据随 npm 包分发，查询不需要文档服务、API Key 或网络。
 - **保留用户配置**：支持 dry-run、幂等写入、原子替换与失败回滚，按归属管理接入内容。
 
-当前 CLI 随包收录 UI `0.1.0-beta.10` 的组件资料，包含 Form 的 `errorType={['message', 'toast']}`、三语言配置及最新交互参数；查询历史版本时继续使用对应版本快照。
+当前 CLI 随包收录 UI `0.2.0` 的组件资料，包含 Primitive / Parts、Daisu 语义主题、完整 Motion、三语言配置及公开交互参数；查询历史版本时继续使用对应版本快照。
+
+> UI `0.2.0` 包含破坏性变更。查询返回的 `importFrom` 是真实公开入口；复杂 Root 的 `render(state)` 属于内容插槽。迁移与语义 Token 说明从 UI 唯一来源提取，生成代码前应匹配项目实际安装版本，不把新版接口用于仍安装旧版本的项目。
 
 ## 🚀 30 秒接入
 
-需要 **Node.js >= 20.19.0**。当前为预发布版本，使用 `latest` 标签安装当前版本。
+需要 **Node.js >= 20.19.0**。使用 `latest` 标签安装当前正式版本。
 
 ```bash
 npm install -g @daisu-ui/cli@latest
@@ -154,7 +156,7 @@ daisu agent init --client claude --with skill,instructions --yes
 请在当前项目接入 Daisu UI。
 先使用 daisu agent list 确认客户端，再用 agent init --dry-run 查看变更。
 接入后运行 agent doctor，并在实际客户端调用 daisu_status 和 daisu_list。
-生成 ReactLynx 代码前查询真实 API、文档和示例，说明目标平台的能力边界。UI `0.1.0-beta.6` 的 Bundle 目标为 Lynx 4.0、类型基线为 `@lynx-js/types@4.0.0`；历史版本按各自快照核对。
+生成 ReactLynx 代码前查询真实 API、文档和示例，说明目标平台的能力边界。UI `0.2.0` 的 Bundle 目标为 Lynx 4.0、类型基线为 `@lynx-js/types@4.0.0`；历史版本按各自快照核对。
 完成后运行当前项目自己的类型检查、测试和构建。
 ```
 
@@ -232,13 +234,13 @@ daisu token Button
 ```bash
 daisu -V
 daisu data list
-daisu info Button --version 0.1.0-beta.3
+daisu info Button --version 0.2.0
 daisu info Button --version 0.1.0-beta.1
 daisu list --version latest --format json
 daisu data check
 ```
 
-当前 Git 仓库已收录 `@daisu-ui/ui@0.1.0-beta.6` 及历史快照；已发布的 npm CLI 按各自版本携带数据，不随 Git 自动更新，实际收录范围用 `daisu data list` 核对。默认优先识别项目实际安装版本，再检查依赖声明，最后使用随包最新数据；找不到对应版本会明确报错。尚未安装的本地路径或 Git 依赖无法确定版本时，会给出提示。历史版本的导入路径以查询结果中的 `importFrom` 为准。
+当前 Git 仓库已收录 `@daisu-ui/ui@0.2.0` 及历史快照；已发布的 npm CLI 按各自版本携带数据，不随 Git 自动更新，实际收录范围用 `daisu data list` 核对。默认优先识别项目实际安装版本，再检查依赖声明，最后使用随包最新数据；找不到对应版本会明确报错。尚未安装的本地路径或 Git 依赖无法确定版本时，会给出提示。历史版本的导入路径以查询结果中的 `importFrom` 为准。
 
 查询支持 `--format text|json|markdown`。JSON 结果写入 stdout，提示包含在 warnings 字段中；非 JSON 模式将提示写入 stderr，错误仍写入 stderr；`lint` 有错误时返回非零退出码，`--strict` 将警告也视为失败。`daisu --version` 是 CLI 版本，子命令的 `--version <值>` 是组件数据版本。
 

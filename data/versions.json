@@ -1,6 +1,7 @@
 {
-  "latest": "0.1.0-beta.10",
+  "latest": "0.2.0",
   "versions": [
+    "0.2.0",
     "0.1.0-beta.10",
     "0.1.0-beta.9",
     "0.1.0-beta.6",
@@ -12,12 +13,13 @@
   ],
   "digests": {
     "0.1.0-beta.1": "11136a781dde731deb402c3f3b4daaee0f813602adf7f76d3d1580f5f2720bfc",
+    "0.1.0-beta.10": "3e82853c77d0f567ca9ef18dea1f0034b901f9bfc630a34801bb66cb03685180",
     "0.1.0-beta.2": "e7970251605e966f6a1e7bac7c2151feecda49d5e1c9787d502231359ab9f07b",
     "0.1.0-beta.3": "db13c54fc10b825be35d60cea14450170f1d75188657272e21afc7a0edb26f12",
     "0.1.0-beta.4": "bcf58f50b1c5c5a71bcb8823927990be1136308551bbe0f03a49a7ffff32e66e",
     "0.1.0-beta.5": "9036aef9c82eab6119772859b0ec6fa37433b48ec6188d2c91705a377e8a8f8f",
     "0.1.0-beta.6": "9042b432d5e43d45cb9005f40941a4a8a4c796bfbc8cb1cbaf6c70a73801a3a5",
     "0.1.0-beta.9": "d4f9104825ef9e5bafbce4b095552926740d8518821d45e9343e11a8c0bd31be",
-    "0.1.0-beta.10": "3e82853c77d0f567ca9ef18dea1f0034b901f9bfc630a34801bb66cb03685180"
+    "0.2.0": "6345a00878c057d4fc14ce907419ece7231d987bb9b13e5aeec1390524fc8931"
   }
 }

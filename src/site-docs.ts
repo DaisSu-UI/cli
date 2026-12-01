@@ -200,7 +200,7 @@ ${note}
 
 ## 安装
 
-需要 Node.js >=20.19.0。当前发布在 npmjs，预发布建议显式安装 beta 标签：
+需要 Node.js >=20.19.0。当前正式版发布在 npmjs，使用 latest 标签安装：
 
 \`\`\`bash
 npm install -g @daisu-ui/cli@latest

@@ -386,7 +386,7 @@ for (const [name, { symbol, from }] of symbols) {
   if (!doc && kind === "utility" && from.startsWith(`${pkg.name}/router`))
     doc = read("docs/ui/components/router.md");
   const tables = docTables(doc);
-  const propsName = name === "Tabs" ? "StandardTabsProps" : `${name}Props`;
+  const propsName = `${name}Props`;
   let propsType;
   const typeSymbol = symbols.get(propsName)?.symbol;
   if (kind === "component" && typeSymbol)
@@ -404,7 +404,10 @@ for (const [name, { symbol, from }] of symbols) {
       (ts.isFunctionDeclaration(node) ||
         ts.isFunctionExpression(node) ||
         ts.isArrowFunction(node)) &&
-      (node.name?.text === name || node.name?.text === `Standard${name}`)
+      (node.name?.text === name ||
+        node.name?.text === `use${name.replace(/Root$/, "")}Controller` ||
+        (["Input", "Textarea", "TextFieldRoot"].includes(name) &&
+          node.name?.text === "useTextFieldController"))
     )
       for (const p of node.parameters)
         if (ts.isObjectBindingPattern(p.name))
@@ -417,6 +420,17 @@ for (const [name, { symbol, from }] of symbols) {
     ts.forEachChild(node, visit);
   }
   visit(declaration.getSourceFile());
+  const primitiveSource = program.getSourceFile(
+    resolve(
+      root,
+      "packages/daisu-ui/src/primitives",
+      ["Input", "Textarea"].includes(name)
+        ? "TextField.tsx"
+        : basename(declaration.getSourceFile().fileName),
+    ),
+  );
+  if (primitiveSource && primitiveSource !== declaration.getSourceFile())
+    visit(primitiveSource);
   const fields = propsType
     ? checker.getPropertiesOfType(propsType).map((field) => {
         const decl =
@@ -500,11 +514,14 @@ for (const [name, { symbol, from }] of symbols) {
     ...(entry?.demo ? { demoSource: read(entry.demo) } : {}),
     props: fields.filter(
       (f) =>
-        !/^on[A-Z]/.test(f.name) && !/^render[A-Z]|^children$/.test(f.name),
+        !/^on[A-Z]/.test(f.name) &&
+        !/^render(?:[A-Z]|$)|^children$/.test(f.name),
     ),
     events: fields.filter((f) => /^on[A-Z]/.test(f.name)),
     slots: fields.filter(
-      (f) => /^render[A-Z]|^children$/.test(f.name) || /ReactNode/.test(f.type),
+      (f) =>
+        /^render(?:[A-Z]|$)|^children$/.test(f.name) ||
+        /ReactNode/.test(f.type),
     ),
     methods: tables.methods,
     cssVars: [...vars.values()].sort((a, b) => a.name.localeCompare(b.name)),
@@ -537,15 +554,32 @@ try {
     execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], {
       cwd: root,
       encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
     }).trim(),
   );
 } catch {}
+const guideFiles = [
+  ["llms", "文档索引", "docs/ui/llms.txt"],
+  ["llms-full", "完整使用约束", "docs/ui/llms-full.txt"],
+  ["component-ai-notes", "逐组件生成约束", "docs/ui/COMPONENT_AI_NOTES.md"],
+];
+if (existsSync(resolve(root, "docs/architecture/components.md")))
+  guideFiles.push([
+    "component-architecture",
+    "组件分层与迁移",
+    "docs/architecture/components.md",
+  ]);
+if (existsSync(resolve(root, "docs/architecture/themes.md")))
+  guideFiles.push([
+    "semantic-tokens",
+    "Daisu 语义 Token",
+    "docs/architecture/themes.md",
+  ]);
 const guides = Object.fromEntries(
-  [
-    ["llms", "文档索引", "docs/ui/llms.txt"],
-    ["llms-full", "完整使用约束", "docs/ui/llms-full.txt"],
-    ["component-ai-notes", "逐组件生成约束", "docs/ui/COMPONENT_AI_NOTES.md"],
-  ].map(([id, title, path]) => [id, { title, path, content: read(path) }]),
+  guideFiles.map(([id, title, path]) => [
+    id,
+    { title, path, content: read(path) },
+  ]),
 );
 for (const [path, value] of [...inputs].sort(([a], [b]) => a.localeCompare(b)))
   digest.update(path).update("\0").update(value).update("\0");

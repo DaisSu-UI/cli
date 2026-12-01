@@ -31,12 +31,12 @@ Token 使用 npm Granular Access Token，对 `@daisu-ui/cli` 有 Read and write 
 2. 运行 `npm run verify` 并提交，经 PR 合入 `main`，等待验证通过。
 3. 在该 main 提交创建与包版本一致的标签并推送。
 
-例如 `package.json` 为 `0.1.0-beta.6`，且已经合入 main：
+例如 `package.json` 为 `0.2.0`，且已经合入 main：
 
 ```bash
 git fetch origin main
-git tag v0.1.0-beta.6 origin/main
-git push origin v0.1.0-beta.6
+git tag v0.2.0 origin/main
+git push origin v0.2.0
 ```
 
 版本号必须按当次 package.json 修改，不要重复创建示例标签，也不要移动已发布的标签。
@@ -49,7 +49,7 @@ npm view @daisu-ui/cli version dist-tags --json
 
 ## 发布渠道与 npm 首页
 
-渠道优先使用 `package.json` 的 `publishConfig.tag`；未指定时，预发布版本使用 beta，正式版本使用 latest。当前配置是 latest，因此 beta 版本号也会更新 npm 默认安装版本与首页 README。仅需测试渠道时，在发布前将配置改为 beta，并随版本一起提交评审。
+渠道优先使用 `package.json` 的 `publishConfig.tag`；未指定时，预发布版本使用 beta，正式版本使用 latest。当前正式版配置为 latest，会更新 npm 默认安装版本与首页 README。仅需测试渠道时，在发布前将配置改为 beta，并随版本一起提交评审。
 
 npm 默认页展示 latest 的说明。只移动 dist-tag 可能保留旧 README；需要更新默认页时，以正确的发布渠道上传新的版本。
 
