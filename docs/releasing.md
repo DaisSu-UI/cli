@@ -83,12 +83,18 @@ npm run npm:publish -- --dry-run
 
 `.gitlab-ci.yml` 与 [本地 Runner](local-runner.md) 保留用于旧环境兼容；GitLab 10.5 / Runner 11.11 仍使用 only/except 与 dependencies。GitHub 的 NPM_TOKEN 不会同步到 GitLab。默认发布操作使用 GitHub 的 origin；不要同时向多个 CI 仓库推送发布标签。
 
-## GitHub → GitLab 分支同步
+## 本地推送时同步 GitLab
 
-工作流 [sync-gitlab.yml](../.github/workflows/sync-gitlab.yml) 在 GitHub 的 main / developer 推送后，将本次提交同步到 GitLab 的同名分支。也可在 Actions 的 **Sync branches to GitLab** 页面选择相应分支手动运行。
+GitHub 是发布源，GitHub Actions 不再连接 GitLab。首次克隆后在源码仓库执行一次：
 
-GitLab 项目需要添加专用的 Deploy Key 并允许写入；对应私钥保存在 GitHub Repository secret `GITLAB_SSH_PRIVATE_KEY`。密钥仅供同步作业使用，临时文件权限为 0600，结束时清理。GitLab 必须可从 GitHub Runner 通过 SSH 访问。
+```sh
+npm run git:setup -- --github origin --gitlab gitlab
+```
 
-主机公钥使用已核对的 `.github/gitlab_known_hosts`，启用严格主机校验。服务端更换主机密钥时，应核对新指纹并更新该文件。
+脚本安装仓库内的 `.githooks/pre-push`，将 remote 名称写入本仓库的 Git 配置；发现已有自定义 hook 时停止，不覆盖。CI 和 npm 包使用者不安装该 hook。
 
-同步使用普通分支推送；GitLab 出现独立提交导致分支分叉时，任务会失败，需要先协调合并历史。工作流不同步 Tag、不删除分支；npm 发布继续由 GitHub 的版本标签触发，避免旧 GitLab 流水线重复发布。
+以后向配置的 GitHub remote 推送 main / developer 时，hook 会先尝试将相同提交普通推送到 GitLab 同名分支，再继续 GitHub 推送。不同步标签、不删除分支、不强推；其他分支不镜像。镜像最多等待 20 秒，网络不可达或分支分叉只会提示失败，不阻断 GitHub 推送及后续 npm 发布。GitHub 推送随后失败时，GitLab 可能已收到提交；修复后重新推送 GitHub 即可。
+
+本地镜像使用开发者现有的 SSH 配置、SSH Agent 和 known_hosts，不读取 GitHub Secrets。新机器需先确认 GitLab SSH 权限和主机指纹；不关闭主机校验，也不将私钥写入仓库。原 GitHub 同步专用的 Secret / Deploy Key 已不再使用，可在确认未被其他工具使用后移除。
+
+GitLab 分支分叉需先协调合并再重试。可用 `DAISU_SKIP_GITLAB_MIRROR=1 git push <GitHub remote> ...` 临时只推 GitHub。npm 发布仍由 GitHub 版本标签触发，验证与文档部署保留现有流程。

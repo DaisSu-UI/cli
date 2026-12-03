@@ -24,4 +24,4 @@ CLI 接入说明由 src/site-docs.ts 生成，命令与工具表从实际注册�
 
 CI 发布复用 verify 产物，不重新构建；核对远端 main、精确版本、源提交和 SHA-512。NPM_TOKEN 只来自 CI Secrets，GitHub Actions 仅在发布步骤读取，不提交或输出。修改发布流程时运行 npm run test:release 与 npm run verify；相同版本的重试只在远端摘要一致时跳过。
 
-GitHub → GitLab 同步只推送 main / developer 同名分支，不强推、不同步发布标签；仅使用专用 Deploy Key Secret 和已核对的主机公钥，临时私钥在作业结束后清理。
+GitLab 分支镜像仅由本地 `.githooks/pre-push` 执行，首次克隆后运行 npm run git:setup 配置 GitHub / GitLab remote；不覆盖已有 hook。只镜像 main / developer，不强推、不删除分支、不镜像发布标签；镜像失败不阻断 GitHub 推送。使用本机 SSH 配置与 Agent，GitHub Actions 不再存取 GitLab 密钥或连接 GitLab。

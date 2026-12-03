@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local best-effort branch mirror. GitHub and npm remain independent.
+repo_root=$(git rev-parse --show-toplevel) || exit 0
+node "$repo_root/scripts/gitlab-mirror.mjs" "$@" || echo "GitLab 本地镜像失败，GitHub 推送继续。" >&2
+exit 0

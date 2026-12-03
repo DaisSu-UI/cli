@@ -47,7 +47,8 @@
     "sync:auto": "node scripts/auto-sync.mjs",
     "npm:prepare": "node scripts/prepare-npm-release.mjs",
     "npm:publish": "node scripts/publish-npm-release.mjs",
-    "test:release": "node --test tests/npm-release.test.mjs"
+    "test:release": "node --test tests/npm-release.test.mjs",
+    "git:setup": "node scripts/setup-local-gitlab-mirror.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
