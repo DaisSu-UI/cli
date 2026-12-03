@@ -1,5 +1,10 @@
 # 更新日志
 
+## 0.3.4
+
+- 同步 UI 0.3.4 的离线快照与发布说明，保留 0.3.3 及历史数据。
+- 组件 API 沿用 0.3.3，本次 UI 修复内部 demo 的 workspace 依赖与干净安装门禁。
+
 ## 0.3.3
 
 - 同步 UI 0.3.3 的 KeyboardProvider、KeyboardScrollView、useKeyboard / useKeyboardAvoidance、使用说明与示例。
