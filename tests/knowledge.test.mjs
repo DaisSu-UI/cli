@@ -55,6 +55,29 @@ test("bundled data has real ReactLynx APIs, methods, sources and no absolute rep
   assert(!data.cssVars.some((v) => v.name.startsWith("--ui-")));
   assert(!JSON.stringify(data).includes("/media/youzi/Project/"));
 });
+test("Popover menu item states are documented for 0.3.6 while 0.3.5 keeps its original contract", () => {
+  const updated = findComponent(
+    "Popover",
+    loadKnowledge({ version: "0.3.6" }).data,
+  );
+  const historical = findComponent(
+    "Popover",
+    loadKnowledge({ version: "0.3.5" }).data,
+  );
+  assert.match(updated.doc, /disabled\?: boolean/);
+  assert.match(updated.doc, /loading\?: boolean/);
+  assert(
+    updated.demos.some(
+      (demo) => /disabled: true/.test(demo.code) && /loading/.test(demo.code),
+    ),
+  );
+  assert.doesNotMatch(historical.doc, /loading\?: boolean/);
+  const radio = findComponent(
+    "Radio",
+    loadKnowledge({ version: "0.3.6" }).data,
+  );
+  assert.match(radio.doc, /--cso-ui-primary/);
+});
 test("component names, kebab names, Chinese aliases and search resolve", () => {
   assert.equal(queryKnowledge("info", ["按钮"]).name, "Button");
   assert.equal(queryKnowledge("info", ["input-number"]).name, "InputNumber");
