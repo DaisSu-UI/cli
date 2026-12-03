@@ -1,5 +1,11 @@
 # 更新日志
 
+## 0.3.3
+
+- 同步 UI 0.3.3 的 KeyboardProvider、KeyboardScrollView、useKeyboard / useKeyboardAvoidance、使用说明与示例。
+- 同步 MapPicker 地图面板比例、稳定选择列表与 FloatingPanel 滚动/拖动交接的源码和使用约束。
+- 保留 0.3.2 及历史快照。
+
 ## 0.3.2
 
 2026-12-03 · 同步键盘避让与地图选址配置
