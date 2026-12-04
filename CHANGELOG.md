@@ -7,6 +7,7 @@
 - 同步 UI 0.3.12 的 ImagePreview.sharedTransition 公开类型、缩略图返回约束与示例。
 - 同步 glass.autoUpdate 的 Android 采样边界和 PagedList 空闲刷新状态约束。
 - 更新 API 站接入摘要与当前离线知识快照，保留 0.3.11 及历史版本数据。
+- 测试文件并发限制为 2，降低多核工作站校验历史快照时的临时空间峰值，保留完整用例。
 
 ## 0.3.11
 
