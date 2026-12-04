@@ -1,5 +1,12 @@
 # 更新日志
 
+## 0.3.8
+
+2026-12-04 · 只读地图查看
+
+- 同步 UI MapLocation 公开 API、Primitive / Parts、只读坐标约束与 Demo。
+- 保留历史知识快照，选址使用 MapPicker，位置查看使用 MapLocation。
+
 ## 0.3.6
 
 2026-12-03 · 同步菜单项状态与主题色修复
