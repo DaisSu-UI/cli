@@ -102,6 +102,20 @@ test("MapLocation fullscreen and recenter guidance belongs to 0.3.9", () => {
   assert.match(updated.doc, /左上角/);
   assert.doesNotMatch(previous.doc, /回到定位点/);
 });
+test("MapLocation dimension visibility is available from 0.3.10 and starts in 2D", () => {
+  const current = findComponent(
+    "MapLocation",
+    loadKnowledge({ version: "0.3.10" }).data,
+  );
+  const previous = findComponent(
+    "MapLocation",
+    loadKnowledge({ version: "0.3.9" }).data,
+  );
+  assert(current.props.some((prop) => prop.name === "showDimensionControl"));
+  assert(!previous.props.some((prop) => prop.name === "showDimensionControl"));
+  assert.match(current.doc, /默认以 2D/);
+  assert.match(current.doc, /showDimensionControl 默认 true/);
+});
 test("component names, kebab names, Chinese aliases and search resolve", () => {
   assert.equal(queryKnowledge("info", ["按钮"]).name, "Button");
   assert.equal(queryKnowledge("info", ["input-number"]).name, "InputNumber");
