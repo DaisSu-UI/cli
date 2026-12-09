@@ -153,6 +153,7 @@ test("watch filters exclude outputs and still react to source, API, examples and
     ["cli", "skills/daisu-ui/SKILL.md"],
     ["ui", "packages/daisu-ui/src/Button.tsx"],
     ["ui", "docs/ui/components/button.md"],
+    ["ui", "docs/design/project-visual-guidelines.md"],
     ["ui", "apps/docs/guides/basic.mjs"],
     ["ui", "apps/demo/src/features/example.tsx"],
     ["ui", "examples/quickstart/src/index.tsx"],

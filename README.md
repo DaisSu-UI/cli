@@ -284,7 +284,7 @@ daisu mcp serve
 | `daisu_usage`     | 统计组件与 Hook 使用          |
 | `daisu_doctor`    | 检查项目集成                  |
 
-资源包括 `daisu://versions`、`daisu://components/{component}`、`daisu://guides/{guide}`；guide 可选 `llms`、`llms-full`、`component-ai-notes`，历史快照可能未收录。另提供 `daisu_component_usage` Prompt。项目分析限制在 MCP 启动工作目录内。
+资源包括 `daisu://versions`、`daisu://components/{component}`、`daisu://guides/{guide}`；guide 可选 `llms`、`llms-full`、`component-ai-notes`、`component-architecture`、`semantic-tokens`、`project-visual-guidelines`，历史快照可能未收录。项目视觉规范直接提取自所选 UI 版本，涵盖文字角色、语义颜色、间距、圆角、布局与验收规则，也可通过 `daisu search "项目视觉规范"` 离线检索。另提供 `daisu_component_usage` Prompt。项目分析限制在 MCP 启动工作目录内。
 
 ### 手动配置
 

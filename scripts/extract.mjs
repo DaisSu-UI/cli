@@ -575,6 +575,12 @@ if (existsSync(resolve(root, "docs/architecture/themes.md")))
     "Daisu 语义 Token",
     "docs/architecture/themes.md",
   ]);
+if (existsSync(resolve(root, "docs/design/project-visual-guidelines.md")))
+  guideFiles.push([
+    "project-visual-guidelines",
+    "Daisu 项目视觉规范",
+    "docs/design/project-visual-guidelines.md",
+  ]);
 const guides = Object.fromEntries(
   guideFiles.map(([id, title, path]) => [
     id,

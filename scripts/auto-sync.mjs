@@ -227,6 +227,7 @@ export function relevantChange(kind, name) {
   )
     return false;
   return (
+    path === "docs/design/project-visual-guidelines.md" ||
     /^(packages\/daisu-ui\/src\/|apps\/demo\/(src|web)\/|apps\/docs\/|examples\/(quickstart|flutter-host)\/|docs\/(ui|ci)\/)/.test(
       path,
     ) ||
@@ -326,6 +327,7 @@ export async function watchSynchronization(options = {}) {
         "docs/ui",
         "docs/ui/components",
         "docs/ci",
+        "docs/design",
       ],
     ],
   ])

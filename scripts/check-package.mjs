@@ -102,6 +102,16 @@ try {
     ),
   );
   assert.equal(search.results.length, 2);
+  const visualSearch = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [bin, "search", "项目视觉规范", "--limit", "20", "--format", "json"],
+      { cwd: consumer, encoding: "utf8" },
+    ),
+  );
+  assert(
+    visualSearch.results.some((r) => r.id === "project-visual-guidelines"),
+  );
   execFileSync(process.execPath, [bin, "docs", "export", "--help"], {
     cwd: consumer,
     stdio: "pipe",

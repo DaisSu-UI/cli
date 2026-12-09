@@ -125,10 +125,21 @@ test("extract reads real JSDoc tags, validates source drift and does not execute
   );
   for (const name of ["llms.txt", "llms-full.txt", "COMPONENT_AI_NOTES.md"])
     put(root, `docs/ui/${name}`, `# ReactLynx guide ${name}\n`);
+  put(
+    root,
+    "docs/design/project-visual-guidelines.md",
+    "# Daisu 项目视觉规范\n\n按内容角色选用字号，区分官网来源与项目适配。\n",
+  );
   const args = ["scripts/extract.mjs", "--ui-dir", root, "--output", output];
   execFileSync(process.execPath, args, { stdio: "pipe" });
   const metadata = JSON.parse(readFileSync(join(output, "0.1.0.json"), "utf8"));
   assert.equal(metadata.guides.llms.content, "# ReactLynx guide llms.txt\n");
+  assert.deepEqual(metadata.guides["project-visual-guidelines"], {
+    title: "Daisu 项目视觉规范",
+    path: "docs/design/project-visual-guidelines.md",
+    content:
+      "# Daisu 项目视觉规范\n\n按内容角色选用字号，区分官网来源与项目适配。\n",
+  });
   const button = metadata.components[0];
   assert.equal(button.since, "0.0.1");
   assert.equal(button.replacement, "NewButton");
@@ -140,6 +151,15 @@ test("extract reads real JSDoc tags, validates source drift and does not execute
   assert(checkDataDirectory(output).ok);
   const before = readFileSync(join(output, "0.1.0.json"), "utf8");
   execFileSync(process.execPath, [...args, "--check"], { stdio: "pipe" });
+  assert.equal(readFileSync(join(output, "0.1.0.json"), "utf8"), before);
+  put(
+    root,
+    "docs/design/project-visual-guidelines.md",
+    "# Daisu 项目视觉规范\n\n更新后的布局约定。\n",
+  );
+  assert.throws(() =>
+    execFileSync(process.execPath, [...args, "--check"], { stdio: "pipe" }),
+  );
   assert.equal(readFileSync(join(output, "0.1.0.json"), "utf8"), before);
   put(
     root,

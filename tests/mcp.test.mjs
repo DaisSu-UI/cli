@@ -75,6 +75,19 @@ test("real MCP supports initialization, tools, resources, prompts, errors and pr
   assert(result.isError);
   const guide = await client.readResource({ uri: "daisu://guides/llms" });
   assert(guide.contents[0].text.includes("ReactLynx"));
+  const visualGuide = await client.readResource({
+    uri: "daisu://guides/project-visual-guidelines",
+  });
+  assert(visualGuide.contents[0].text.includes("Daisu 项目视觉规范"));
+  result = await call("daisu_search", {
+    query: "项目视觉规范",
+    limit: 20,
+  });
+  assert(
+    JSON.parse(result.content[0].text).results.some(
+      (r) => r.id === "project-visual-guidelines",
+    ),
+  );
   const resources = await client.listResources();
   assert(resources.resources.some((r) => r.uri === "daisu://versions"));
   const doc = await client.readResource({ uri: "daisu://components/Button" });

@@ -48,10 +48,25 @@ test("bundled data has real ReactLynx APIs, methods, sources and no absolute rep
     data.cssVars.some(
       (v) =>
         v.name === "--cso-ui-primary" &&
-        v.defaultValue === "#f86100" &&
-        v.darkValue === "#ff812e",
+        v.defaultValue === "var(--cso-ui-brand)" &&
+        v.darkValue === "var(--cso-ui-brand)",
     ),
   );
+  for (const [name, light, dark] of [
+    ["brand", "#f86100ff", "#ff812eff"],
+    ["confirm", "#12b886ff", "#59cdaaff"],
+    ["warning", "#f14646ff", "#fb7c7cff"],
+    ["alert", "#f57f00ff", "#ffa94dff"],
+  ])
+    assert(
+      data.cssVars.some(
+        (v) =>
+          v.name === `--cso-ui-${name}` &&
+          v.defaultValue === light &&
+          v.darkValue === dark,
+      ),
+      name,
+    );
   assert(!data.cssVars.some((v) => v.name.startsWith("--ui-")));
   assert(!JSON.stringify(data).includes("/media/youzi/Project/"));
 });

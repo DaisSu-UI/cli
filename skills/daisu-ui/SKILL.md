@@ -19,6 +19,8 @@ MCP 查询工具包括 daisu_list、daisu_search、daisu_info、daisu_doc、dais
 
 查询可加 `--format json`。默认匹配项目安装的 daisu-ui 版本；没有对应离线数据时应更新知识库，不要把其他版本当作当前版本。
 
+新建或调整页面、组件外观时，先用 `daisu search "项目视觉规范"` 检索当前版本的规范；MCP 可读取 `daisu://guides/project-visual-guidelines`。按内容角色选用字号、颜色、间距、圆角与操作布局，区分官网来源值、项目决策和兼容默认值。品牌及状态色、按钮对比度和文字角色均以该版本 UI 文档为准，不机械地把官网参数覆盖到所有控件；历史快照未收录规范时，不套用新版本约定。截图或构建成功不能代替真实内容和目标平台的视觉验收。
+
 当前组件包从 `@daisu-ui/ui`、`@daisu-ui/ui/router`、`@daisu-ui/ui/utils` 等公开入口导入；历史版本按查询结果的 importFrom 使用对应公开入口，不引用库内源码。组件入口自动加载 CSS。使用 Lynx 的 `view`、`text`、`image` 等元素及 `@lynx-js/react`；不要混用 Vue 的 v-model、uni-app 或其他组件库属性。
 
 UI `0.2.0` 已完成全库源码分层，包含破坏性变更：先查询所选版本的公开导出。`@daisu-ui/ui/primitives` 是无默认样式入口，`@daisu-ui/ui` 提供默认主题组合，`@daisu-ui/ui/motion` 提供完整官方 Motion，元素动画使用 `animateStyles`；不要使用 Motion Mini 或猜测 Web motion.div API。Parts 必须在对应 Root 内，样式及布局由调用方显式提供。新版接口不能写给只安装旧版本的项目；不要猜测未导出的 XxxRoot。逐项状态、验证范围与破坏性变更由 UI 的“组件分层与迁移”指南维护，CLI 只提取，不重复维护参数。
