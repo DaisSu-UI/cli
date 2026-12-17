@@ -41,14 +41,14 @@ export function prepareNpmRelease({ root = repositoryRoot } = {}) {
   ]);
   assert(
     files.every(
-      (name) => /^(dist|assets|data|skills)\//.test(name) || allowed.has(name),
+      (name) => /^(dist|assets|skills)\//.test(name) || allowed.has(name),
     ),
     "发布包混入源码、测试或其他工程文件。",
   );
   assert(
     files.includes("dist/index.js") &&
       files.includes("assets/daisu-ui-icon.svg") &&
-      files.includes("data/versions.json"),
+      files.includes("dist/data/versions.json"),
   );
   assert.equal(packed.filename, `daisu-ui-cli-${pkg.version}.tgz`);
   const integrity =

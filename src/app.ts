@@ -2,8 +2,7 @@ import { Command, Option } from "commander";
 import { createInterface } from "node:readline/promises";
 import { checkDataDirectory } from "./data-validation.js";
 import { updateStatus } from "./updates.js";
-import { join } from "node:path";
-import { cliPackage, queryKnowledge, packageRoot } from "./knowledge.js";
+import { cliPackage, queryKnowledge, knowledgeDirectory } from "./knowledge.js";
 import { lintProject, usageProject, doctorProject } from "./scanner.js";
 import { serveMcp } from "./mcp.js";
 import {
@@ -177,7 +176,7 @@ export function createCliProgram() {
     ).action((options) =>
       emit(
         "data-" + operation,
-        checkDataDirectory(join(packageRoot, "data")),
+        checkDataDirectory(knowledgeDirectory),
         options.format,
       ),
     );

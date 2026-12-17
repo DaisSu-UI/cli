@@ -25,13 +25,15 @@ for (const name of [
   "dist/index.js",
   "assets/daisu-ui-icon.svg",
   "dist/api.d.ts",
-  "data/versions.json",
+  "dist/data/versions.json",
   "skills/daisu-ui/SKILL.md",
   "LICENSE",
   "README.md",
 ])
   assert(files.includes(name), name);
-assert(!files.some((name) => /^(node_modules|tests|src|\.env)/.test(name)));
+assert(
+  !files.some((name) => /^(node_modules|tests|src|data\/|\.env)/.test(name)),
+);
 const consumer = mkdtempSync(join(tmpdir(), "daisu-packed-consumer-"));
 try {
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -130,6 +132,18 @@ try {
     }),
   );
   assert(dataCheck.ok);
+  const sourceIndex = JSON.parse(
+    readFileSync(join(root, "data/versions.json"), "utf8"),
+  );
+  const expectedVersions = sourceIndex.versions.slice(0, 2);
+  assert.deepEqual(
+    dataCheck.versions.map(({ version }) => version),
+    expectedVersions,
+  );
+  assert.deepEqual(
+    files.filter((name) => /^dist\/data\/\d.*\.json$/.test(name)).sort(),
+    expectedVersions.map((version) => `dist/data/${version}.json`).sort(),
+  );
   const update = JSON.parse(
     execFileSync(process.execPath, [bin, "update", "--format", "json"], {
       cwd: consumer,

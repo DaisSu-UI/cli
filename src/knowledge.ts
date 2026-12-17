@@ -20,9 +20,13 @@ import {
   type VersionIndex,
 } from "./data-validation.js";
 const cache = new Map<string, Knowledge>();
+const sourceData = join(packageRoot, "data");
+export const knowledgeDirectory = existsSync(join(sourceData, "versions.json"))
+  ? sourceData
+  : join(packageRoot, "dist/data");
 export function availableVersions(): VersionIndex {
   const index = JSON.parse(
-    readFileSync(join(packageRoot, "data/versions.json"), "utf8"),
+    readFileSync(join(knowledgeDirectory, "versions.json"), "utf8"),
   );
   validateVersionIndex(index);
   return index;
@@ -107,7 +111,7 @@ export function loadKnowledge(options: QueryOptions = {}): ResolvedKnowledge {
       !/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?$/.test(version)
     )
       throw new Error("无效的数据版本。");
-    const value = readSnapshot(join(packageRoot, "data"), index, version);
+    const value = readSnapshot(knowledgeDirectory, index, version);
     cache.set(version, value);
     data = value;
   }
