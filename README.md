@@ -37,7 +37,7 @@ Daisu UI 是面向 **ReactLynx** 的组件库。这个工具将真实的公开�
 - **离线使用知识**：数据随 npm 包分发，查询不需要文档服务、API Key 或网络。
 - **保留用户配置**：支持 dry-run、幂等写入、原子替换与失败回滚，按归属管理接入内容。
 
-当前 CLI 随包收录 UI `0.3.34` 与 `0.3.31` 的组件资料，包含公开 API、接入示例和平台说明。可运行 `daisu data list` 查看已安装 CLI 包提供的快照。
+当前 CLI 随包收录 UI `0.3.35` 与 `0.3.34` 的组件资料，包含公开 API、接入示例和平台说明。可运行 `daisu data list` 查看已安装 CLI 包提供的快照。
 
 > UI `0.2.0` 起包含相对 beta 的破坏性变更，`0.3.2` 延续该架构。查询返回的 `importFrom` 是真实公开入口；复杂 Root 的 `render(state)` 属于内容插槽。迁移与语义 Token 说明从 UI 唯一来源提取，生成代码前应匹配项目实际安装版本，不把新版接口用于仍安装旧版本的项目。
 
@@ -156,7 +156,7 @@ daisu agent init --client claude --with skill,instructions --yes
 请在当前项目接入 Daisu UI。
 先使用 daisu agent list 确认客户端，再用 agent init --dry-run 查看变更。
 接入后运行 agent doctor，并在实际客户端调用 daisu_status 和 daisu_list。
-生成 ReactLynx 代码前查询真实 API、文档和示例，说明目标平台的能力边界。UI `0.2.0` 的 Bundle 目标为 Lynx 4.0、类型基线为 `@lynx-js/types@4.0.0`；历史版本按各自快照核对。
+生成 ReactLynx 代码前查询真实 API、文档和示例，说明目标平台的能力边界。UI `0.3.35` 的 Bundle 目标为 Lynx 4.3，开发类型为 `@lynx-js/types@4.3.0`。历史版本按各自快照核对。
 完成后运行当前项目自己的类型检查、测试和构建。
 ```
 
