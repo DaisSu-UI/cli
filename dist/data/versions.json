@@ -1,0 +1,11 @@
+{
+  "latest": "0.3.37",
+  "versions": [
+    "0.3.37",
+    "0.3.35"
+  ],
+  "digests": {
+    "0.3.37": "996eb52bad569eae22dbee76c95dfd85d9cf839acdef223ebbd01cf527aa95b5",
+    "0.3.35": "c601e9283f769aba912874a88b270e609f7f44987faee7c578bbdcd4287228f0"
+  }
+}
